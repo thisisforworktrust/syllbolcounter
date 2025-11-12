@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Syllable Counter</title>
+  <style>
+    :root {
+      --primary: #3e7cb1;
+      --primary-dark: #2c5f8a;
+      --bg-light: #eef2f7;
+      --text-dark: #102a43;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top left, #d9e2ec, #f0f4f8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 🔵 Animated blue lines */
+    .animated-lines {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      overflow: hidden;
+      z-index: 0;
+      transform: rotate(25deg);
+      opacity: 0.25;
+    }
+
+    .line {
+      position: absolute;
+      width: 200%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      animation: moveLine 6s linear infinite;
+    }
+
+    .line:nth-child(1) { top: 10%; animation-delay: 0s; animation-duration: 9s; }
+    .line:nth-child(2) { top: 30%; animation-delay: 2s; animation-duration: 8s; }
+    .line:nth-child(3) { top: 50%; animation-delay: 1s; animation-duration: 7s; }
+    .line:nth-child(4) { top: 70%; animation-delay: 3s; animation-duration: 6s; }
+    .line:nth-child(5) { top: 90%; animation-delay: 4s; animation-duration: 10s; }
+
+    @keyframes moveLine {
+      0% { transform: translateX(-100%); opacity: 0.2; }
+      50% { opacity: 0.6; }
+      100% { transform: translateX(100%); opacity: 0.2; }
+    }
+
+    /* 💫 Floating glowing orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 12s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    .orb:nth-child(1) {
+      width: 200px; height: 200px;
+      background: #3e7cb1;
+      top: 10%; left: 5%;
+      animation-delay: 0s;
+    }
+
+    .orb:nth-child(2) {
+      width: 300px; height: 300px;
+      background: #5eb8ff;
+      bottom: 10%; right: 10%;
+      animation-delay: 2s;
+    }
+
+    .orb:nth-child(3) {
+      width: 250px; height: 250px;
+      background: #9fd3ff;
+      top: 50%; left: 60%;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-30px) translateX(20px) scale(1.1); opacity: 0.6; }
+      100% { transform: translateY(20px) translateX(-20px) scale(1); opacity: 0.4; }
+    }
+
+    /* 🌟 Container styling */
+    .container {
+      position: relative;
+      z-index: 2;
+      background-color: var(--card-bg);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeUp 0.7s ease-out;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -50%;
+      width: 200%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(62, 124, 177, 0.2), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 4s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-50%) skewX(-20deg); }
+      100% { transform: translateX(50%) skewX(-20deg); }
+    }
+
+    .container:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 45px rgba(62, 124, 177, 0.3);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 💙 Title */
+    h1 {
+      margin-bottom: 25px;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), #6cb8ff, var(--primary));
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+      animation: lineExpand 1.5s ease forwards;
+    }
+
+    @keyframes lineExpand {
+      0% { width: 0; opacity: 0; }
+      60% { opacity: 1; }
+      100% { width: 120px; opacity: 1; }
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 15px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background-color: var(--bg-light);
+      resize: none;
+      color: var(--text-dark);
+      transition: all 0.3s ease;
+      z-index: 2;
+      position: relative;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 12px rgba(62, 124, 177, 0.5);
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 30px;
+      font-size: 17px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(62, 124, 177, 0.3);
+      z-index: 2;
+      position: relative;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      box-shadow: 0 8px 25px rgba(44, 95, 138, 0.4);
+      transform: translateY(-2px);
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 22px;
+      color: var(--text-dark);
+      font-weight: 600;
+      animation: fadeIn 0.5s ease-in-out;
+      z-index: 2;
+      position: relative;
+    }
+
+    #result span {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- ⚡ Animated Background Layers -->
+  <div class="animated-lines">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+
+  <!-- 🧠 Main App -->
+  <div class="container">
+    <h1>Syllable Counter</h1>
+    <textarea id="textInput" placeholder="Type or paste text here..."></textarea>
+    <button onclick="countSyllables()">Count Syllables</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function countSyllables() {
+      const text = document.getElementById("textInput").value;
+      const words = text.toLowerCase().match(/\b[a-z]+\b/g) || [];
+      let totalSyllables = 0;
+
+      words.forEach(word => {
+        let syllables = word
+          .replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '')
+          .replace(/^y/, '')
+          .match(/[aeiouy]{1,2}/g);
+        totalSyllables += syllables ? syllables.length : 1;
+      });
+
+      const result = document.getElementById("result");
+      result.innerHTML = `<span>${totalSyllables}</span> syllable${totalSyllables !== 1 ? 's' : ''} found.`;
+    }
+  </script>
+</body>
+</html>
